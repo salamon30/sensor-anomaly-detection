@@ -148,12 +148,13 @@ def visualize(df: pd.DataFrame, output_path: str) -> None:
 
 # ─── Reporting ────────────────────────────────────────────────────────────────
 
-def print_report(df: pd.DataFrame, n_faults: int) -> None:
-    """Print a precision/recall summary against known ground truth."""
-    faults  = df[df["status"] == "FAULT"]
-    normals = df[df["status"] == "Normal"]
+def compute_metrics(df: pd.DataFrame, n_faults: int) -> dict:
+    """Precision, recall and F1 against the known ground truth.
 
-    detected   = set(df.index[df["status"] == "FAULT"])
+    The generated data puts the fault readings last, so the true faults
+    are the final ``n_faults`` rows.
+    """
+    detected    = set(df.index[df["status"] == "FAULT"])
     true_faults = set(range(len(df) - n_faults, len(df)))
 
     tp = len(detected & true_faults)
@@ -163,6 +164,17 @@ def print_report(df: pd.DataFrame, n_faults: int) -> None:
     precision = tp / (tp + fp) if (tp + fp) else 0
     recall    = tp / (tp + fn) if (tp + fn) else 0
     f1        = 2 * precision * recall / (precision + recall) if (precision + recall) else 0
+    return {"tp": tp, "fp": fp, "fn": fn,
+            "precision": precision, "recall": recall, "f1": f1}
+
+
+def print_report(df: pd.DataFrame, n_faults: int) -> None:
+    """Print a precision/recall summary against known ground truth."""
+    faults  = df[df["status"] == "FAULT"]
+    normals = df[df["status"] == "Normal"]
+
+    m = compute_metrics(df, n_faults)
+    precision, recall, f1 = m["precision"], m["recall"], m["f1"]
 
     print("\n" + "═" * 52)
     print("   ANOMALY DETECTION REPORT")

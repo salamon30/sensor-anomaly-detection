@@ -1,5 +1,6 @@
 # Sensor Anomaly Detection
 
+[![CI](https://github.com/salamon30/sensor-anomaly-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/salamon30/sensor-anomaly-detection/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.2%2B-orange?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -57,7 +58,9 @@ Real industrial deployments rarely have labelled fault data. Isolation Forest op
 sensor-anomaly-detection/
 ├── sensor_project.py   # Full pipeline: data → model → visualisation → report
 ├── sensor_chart.png    # Generated diagnostic dashboard
+├── tests/              # pytest suite, run on every push by GitHub Actions
 ├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
 
@@ -81,6 +84,15 @@ python sensor_project.py
 # 4. Or customise parameters via CLI
 python sensor_project.py --n-normal 500 --n-faults 50 --contamination 0.09 --output dashboard.png
 ```
+
+### Run the tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+The tests check the simulated data, the detector output, the precision/recall maths on hand-made cases, the README results above, and a full command-line run that writes the dashboard. GitHub Actions runs them on Python 3.9 and 3.12 for every push.
 
 ### CLI Options
 
