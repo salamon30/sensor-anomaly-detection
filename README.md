@@ -1,7 +1,7 @@
 # Sensor Anomaly Detection
 
 [![CI](https://github.com/salamon30/sensor-anomaly-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/salamon30/sensor-anomaly-detection/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.2%2B-orange?logo=scikit-learn&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -92,7 +92,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The tests check the simulated data, the detector output, the precision/recall maths on hand-made cases, the README results above, and a full command-line run that writes the dashboard. GitHub Actions runs them on Python 3.9 and 3.12 for every push.
+The tests check the simulated data, the detector output, the precision/recall maths on hand-made cases, the README results above, and a full command-line run that writes the dashboard. GitHub Actions runs them on Python 3.10 and 3.12 for every push.
 
 ### CLI Options
 
